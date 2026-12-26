@@ -1,0 +1,15 @@
+{
+  "architecture": "Conv16-Conv32-Linear128-Linear10",
+  "parameters": 206922,
+  "optimizer": "Adam",
+  "seed": 42,
+  "epochs": 15,
+  "batch_size": 128,
+  "learning_rate": 0.001,
+  "augmentation": true,
+  "best_epoch": 14,
+  "best_validation_accuracy": 0.9226,
+  "test_loss": 0.24280657634735106,
+  "test_accuracy": 0.9195,
+  "training_seconds": 16734.706579699996
+}

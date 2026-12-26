@@ -1,0 +1,14 @@
+digraph TensorTorch {
+  rankdir=LR;
+  node [shape=box, style=rounded];
+  n0 [label="Tensor\nShape: ()\nValue: 2"];
+  n1 [label="Tensor\nShape: ()\nValue: 3\nGrad: 8"];
+  n2 [label="Multiply\nShape: ()\nValue: 6"];
+  n3 [label="Multiply\nShape: ()\nValue: 9"];
+  n4 [label="Add\nShape: ()\nValue: 15"];
+  n3 -> n4;
+  n2 -> n4;
+  n1 -> n2;
+  n0 -> n2;
+  n1 -> n3 [label="2"];
+}

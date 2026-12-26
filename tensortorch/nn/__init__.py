@@ -1,4 +1,5 @@
 ﻿from .activation import ReLU, Softmax
+from .attention import MultiHeadSelfAttention
 from .conv import Conv2D
 from .flatten import Flatten
 from .functional import cross_entropy, log_softmax, softmax
@@ -20,6 +21,7 @@ __all__ = [
     "Conv2D",
     "MaxPool2D",
     "Flatten",
+    "MultiHeadSelfAttention",
     "softmax",
     "log_softmax",
     "cross_entropy",

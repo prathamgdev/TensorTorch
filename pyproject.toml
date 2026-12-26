@@ -12,6 +12,7 @@ dependencies = ["numpy>=1.26"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+verification=["torch"]
 
 [tool.setuptools.packages.find]
 include = ["tensortorch*"]

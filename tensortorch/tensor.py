@@ -236,3 +236,33 @@ class Tensor:
                 else grad * exponent * self.data**(exponent - 1),
             ),
         )
+    def relu(self):
+        data = np.maximum(self.data, 0)
+        mask = self.data > 0
+
+        return self._result(
+            data,
+            (self,),
+            lambda grad: (grad * mask,),
+        )
+
+    def log_softmax(self, axis: int = -1):
+        shifted = self.data - np.max(
+            self.data, axis=axis, keepdims=True
+        )
+
+        exp_shifted = np.exp(shifted)
+        normalizer = exp_shifted.sum(axis=axis, keepdims=True)
+
+        data = shifted - np.log(normalizer)
+        probs = exp_shifted / normalizer
+
+        def backward(grad):
+            return (
+                grad - probs * grad.sum(axis=axis, keepdims=True),
+            )
+
+        return self._result(data, (self,), backward)
+
+    def softmax(self, axis: int = -1):
+        return self.log_softmax(axis).exp()

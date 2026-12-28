@@ -1,0 +1,14 @@
+{
+  "dataset": "mnist",
+  "seed": 42,
+  "epochs": 15,
+  "batch_size": 256,
+  "best_epoch": 8,
+  "best_validation_accuracy": 0.9794,
+  "test_accuracy": 0.9791,
+  "test_loss": 0.0687229190485552,
+  "training_seconds": 26.911970300017856,
+  "tensortorch_test_accuracy": 0.98,
+  "accuracy_difference_percentage_points": -0.09000000000000119,
+  "threads": 4
+}

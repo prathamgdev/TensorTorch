@@ -1,0 +1,14 @@
+{
+  "dataset": "fashion_mnist",
+  "seed": 42,
+  "epochs": 15,
+  "batch_size": 128,
+  "best_epoch": 14,
+  "best_validation_accuracy": 0.9232,
+  "test_accuracy": 0.9147,
+  "test_loss": 0.24741814947128296,
+  "training_seconds": 293.9918122999952,
+  "tensortorch_test_accuracy": 0.9195,
+  "accuracy_difference_percentage_points": -0.48000000000000265,
+  "threads": 4
+}

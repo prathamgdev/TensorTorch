@@ -1,0 +1,95 @@
+{
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 16,
+    "python": "3.13.5",
+    "numpy": "2.5.5",
+    "pytorch": "2.16.0+cpu",
+    "threads": 4,
+    "warmup": 5,
+    "repeats": 15,
+    "threadpools": [
+      {
+        "internal_api": "openblas",
+        "num_threads": 4,
+        "version": "0.3.34.237.2"
+      },
+      {
+        "internal_api": "openmp",
+        "num_threads": 4,
+        "version": null
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "dataset": "mnist",
+      "batch_size": 256,
+      "accuracy_comparison": {
+        "tensortorch_accuracy": 0.98,
+        "pytorch_accuracy": 0.98,
+        "prediction_agreement": 1.0,
+        "max_absolute_logit_error": 1.1444091796875e-05,
+        "test_samples": 10000
+      },
+      "median_times_ms": {
+        "tensortorch": {
+          "inference_ms": 2.937000012025237,
+          "forward_loss_ms": 3.380900016054511,
+          "backward_ms": 5.5401999852620065,
+          "optimizer_ms": 4.575300001306459,
+          "training_step_ms": 13.895600015530363
+        },
+        "pytorch": {
+          "inference_ms": 1.674599974649027,
+          "forward_loss_ms": 2.355000004172325,
+          "backward_ms": 2.9756999865639955,
+          "optimizer_ms": 2.641499973833561,
+          "training_step_ms": 7.916400005342439
+        }
+      },
+      "tensortorch_over_pytorch_ratio": {
+        "inference_ms": 1.7538516998011968,
+        "forward_loss_ms": 1.435626331237627,
+        "backward_ms": 1.8618140304053998,
+        "optimizer_ms": 1.7320840608097412,
+        "training_step_ms": 1.7552928106402934
+      }
+    },
+    {
+      "dataset": "fashion_mnist",
+      "batch_size": 128,
+      "accuracy_comparison": {
+        "tensortorch_accuracy": 0.9195,
+        "pytorch_accuracy": 0.9195,
+        "prediction_agreement": 1.0,
+        "max_absolute_logit_error": 1.1444091796875e-05,
+        "test_samples": 10000
+      },
+      "median_times_ms": {
+        "tensortorch": {
+          "inference_ms": 163.31470001023263,
+          "forward_loss_ms": 141.00200001848862,
+          "backward_ms": 92.4263000197243,
+          "optimizer_ms": 3.8287999923340976,
+          "training_step_ms": 239.45379999349825
+        },
+        "pytorch": {
+          "inference_ms": 12.05889999982901,
+          "forward_loss_ms": 12.713900010567158,
+          "backward_ms": 19.405800005188212,
+          "optimizer_ms": 3.0054000089876354,
+          "training_step_ms": 34.474799991585314
+        }
+      },
+      "tensortorch_over_pytorch_ratio": {
+        "inference_ms": 13.543084361969033,
+        "forward_loss_ms": 11.090381385829273,
+        "backward_ms": 4.762818332406486,
+        "optimizer_ms": 1.2739735079803316,
+        "training_step_ms": 6.9457632836722665
+      }
+    }
+  ]
+}
